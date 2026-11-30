@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@source "../node_modules/@life-exe/wiki-engine";
+
+/* Подсветка строки параметра при переходе по якорной ссылке (#param) */
+.wiki-anchor-highlight {
+  background-color: rgba(59, 130, 246, 0.14) !important;
+  animation: wiki-target-flash 1.8s ease-out;
+}
+
+.wiki-anchor-highlight td:first-child {
+  box-shadow: inset 3px 0 0 #3b82f6;
+  padding-left: 12px;
+}
+
+@keyframes wiki-target-flash {
+  0% {
+    background-color: rgba(59, 130, 246, 0.38);
+  }
+  100% {
+    background-color: rgba(59, 130, 246, 0.14);
+  }
+}
+
+/* Таблицы: аккуратное распределение ширины без сдавливания колонок */
+.prose table {
+  width: 100%;
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.prose th,
+.prose td {
+  vertical-align: top;
+  padding: 0.6rem 0.85rem;
+  line-height: 1.5;
+}
+
+.prose th {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.prose td code {
+  font-size: 0.82rem;
+  word-break: normal;
+}
+
+/* Первые колонки (имена параметров, типы) не рвутся по слогам */
+.prose td:first-child code {
+  white-space: nowrap;
+}
+
+.prose td {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
